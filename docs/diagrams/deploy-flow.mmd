@@ -1,0 +1,3 @@
+flowchart LR
+  A["1 Namespaces"] --> B["2 MySQL Secret + PVC"] --> C["3 MySQL Deployment + Service"] --> D{{"4 Wait: MySQL rolled out"}}
+  D --> E["5 Flask Secret"] --> F["6 Flask Deployment + Service"] --> G["7 HPA"] --> H{{"8 Wait: Flask rolled out"}} --> I(["Open :30007"])

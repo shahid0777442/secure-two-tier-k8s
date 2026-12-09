@@ -1,0 +1,2 @@
+flowchart LR
+  A["Developer<br/>git push to main"] --> B["GitHub Actions<br/>build-and-push"] --> C["Docker Hub<br/>latest + commit SHA"] --> D["GitHub Actions<br/>deploy over SSH"] --> E["EC2 + KIND<br/>kubectl set image"] --> F(["Rolling update<br/>rollout status"])

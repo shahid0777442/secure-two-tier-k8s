@@ -1,0 +1,28 @@
+flowchart TB
+  U["Browser<br/>http://EC2_PUBLIC_IP:30007"]
+  DH["Docker Hub<br/>DOCKERHUB_USER/flask-two-tier"]
+  subgraph EC2["AWS EC2 - t2.medium - Ubuntu - Docker"]
+    subgraph KIND["KIND cluster two-tier-cluster - 1 control-plane + 2 workers"]
+      subgraph NF["Namespace flask-app"]
+        FS["Service flask-service<br/>NodePort 30007 to 5000"]
+        FD["Deployment flask-deployment<br/>2 Flask pods, readiness + liveness"]
+        FSEC["Secret flask-db-secret"]
+        HPA["HPA flask-hpa<br/>2 to 5 pods at 60% CPU"]
+        FS --> FD
+        FSEC -. env .-> FD
+        HPA -. scales .-> FD
+      end
+      subgraph NM["Namespace mysql-db"]
+        MS["Service mysql-service<br/>ClusterIP 3306"]
+        MD["Deployment mysql-deployment<br/>1 MySQL pod"]
+        MSEC["Secret mysql-secret"]
+        PVC[("PVC mysql-pvc<br/>2 Gi")]
+        MS --> MD
+        MSEC -. env .-> MD
+        PVC --- MD
+      end
+      FD -->|"3306"| MS
+    end
+  end
+  U -->|"NodePort 30007"| FS
+  DH -. pull image .-> FD

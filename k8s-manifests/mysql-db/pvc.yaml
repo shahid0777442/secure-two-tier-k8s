@@ -1,0 +1,13 @@
+# KIND ships a default StorageClass ("standard", local-path provisioner),
+# so this claim is provisioned dynamically on the node's disk.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: mysql-db
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
